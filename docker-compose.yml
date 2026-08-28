@@ -1,0 +1,25 @@
+services:
+
+  backend:
+    build:
+      context: ./eco-stock_backend-Moussa
+    container_name: eco-stock-backend
+    ports:
+      - "8000:8000"
+    networks:
+      - eco-stock-network
+
+  frontend:
+    build:
+      context: ./eco-stock-front
+    container_name: eco-stock-front
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    networks:
+      - eco-stock-network
+
+networks:
+  eco-stock-network:
+    driver: bridge
